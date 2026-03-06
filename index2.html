@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="synthwave">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Diskon Desfa</title>
+
+<link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+background: linear-gradient(135deg,#020617,#1e293b,#020617);
+}
+
+.card{
+animation: muncul 0.8s ease;
+}
+
+@keyframes muncul{
+from{
+opacity:0;
+transform: translateY(40px);
+}
+to{
+opacity:1;
+transform: translateY(0);
+}
+}
+
+.plane{
+position: fixed;
+font-size: 40px;
+top: 20%;
+left: -100px;
+animation: fly 12s linear infinite;
+opacity: 0.8;
+}
+
+.plane2{
+top: 60%;
+animation-duration: 18s;
+font-size: 35px;
+}
+
+@keyframes fly{
+0%{
+left: -120px;
+transform: translateY(0);
+}
+
+50%{
+transform: translateY(-30px);
+}
+
+100%{
+left: 110%;
+transform: translateY(0);
+}
+}
+</style>
+
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+<div class="plane">✈️</div>
+<div class="plane plane2">✈️</div>
+
+<div class="card w-96 bg-base-200 shadow-2xl p-6">
+
+<h1 class="text-center text-2xl font-bold mb-5">
+🧾 Program Diskon Belanja
+</h1>
+
+<div class="form-control mb-3">
+
+<label class="label">
+<span class="label-text">Total Belanja</span>
+</label>
+
+<input 
+type="text"
+id="totalBelanja"
+placeholder="Masukkan total belanja"
+class="input input-bordered w-full"
+oninput="formatAngka(this)">
+
+</div>
+
+<div class="form-control mb-4">
+
+<label class="label">
+<span class="label-text">Diskon (%)</span>
+</label>
+
+<input 
+type="number"
+id="persenDiskon"
+placeholder="Masukkan diskon"
+class="input input-bordered w-full">
+
+</div>
+
+<button 
+class="btn btn-primary w-full mb-2 active:scale-95 transition"
+onclick="hitungDiskon()">
+Hitung Diskon
+</button>
+
+<button 
+class="btn btn-error w-full mb-4 active:scale-95 transition"
+onclick="resetData()">
+Hapus
+</button>
+
+<div class="bg-base-300 rounded-xl p-4 space-y-2">
+
+<p>Total Belanja :
+<span id="total" class="font-bold">Rp 0</span>
+</p>
+
+<p>Diskon :
+<span id="diskon" class="font-bold text-green-400">Rp 0</span>
+</p>
+
+<p>Total Bayar :
+<span id="bayar" class="font-bold text-yellow-400">Rp 0</span>
+</p>
+
+</div>
+
+<p class="text-center text-xs opacity-60 mt-4">
+© Desfa 2026
+</p>
+
+</div>
+
+<!-- NOTIFIKASI -->
+<div id="notif" class="toast toast-top toast-center hidden">
+<div class="alert alert-success shadow-lg">
+<span>🎉 Diskon berhasil dihitung!</span>
+</div>
+</div>
+
+<script>
+
+function formatAngka(input){
+
+let angka = input.value.replace(/\D/g,'')
+
+let format = angka.replace(/\B(?=(\d{3})+(?!\d))/g,".")
+
+input.value = format
+
+}
+
+function hitungDiskon(){
+
+let totalInput = document.getElementById("totalBelanja").value.replace(/\./g,"")
+let total = parseFloat(totalInput)
+
+let persen = parseFloat(document.getElementById("persenDiskon").value)
+
+if(isNaN(total) || isNaN(persen)){
+alert("Silakan isi semua data terlebih dahulu")
+return
+}
+
+let diskon = total * persen / 100
+let totalBayar = total - diskon
+
+document.getElementById("total").innerText = "Rp " + total.toLocaleString("id-ID")
+document.getElementById("diskon").innerText = "Rp " + diskon.toLocaleString("id-ID")
+document.getElementById("bayar").innerText = "Rp " + totalBayar.toLocaleString("id-ID")
+
+let notif = document.getElementById("notif")
+
+notif.classList.remove("hidden")
+
+setTimeout(function(){
+notif.classList.add("hidden")
+},3000)
+
+}
+
+function resetData(){
+
+document.getElementById("totalBelanja").value = ""
+document.getElementById("persenDiskon").value = ""
+
+document.getElementById("total").innerText = "Rp 0"
+document.getElementById("diskon").innerText = "Rp 0"
+document.getElementById("bayar").innerText = "Rp 0"
+
+}
+
+</script>
+
+</body>
+</html>
